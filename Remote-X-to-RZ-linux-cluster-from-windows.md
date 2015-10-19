@@ -6,7 +6,7 @@ Provide host, login (I am sungw389 ) and command to start emulator: <br>
 
 
 
-Click save and start. Now you can also use putty.
+Click 'Kennwort freigeben' (unblock keyword) und 'speichern' (save). Then, connect to the server by clicking 'starten' (start). You can also use putty for the last step.
 Do not forget to enable X11 forwarding:
 
 ![putty](https://cloud.githubusercontent.com/assets/12182426/9907802/191d91ea-5c91-11e5-9e3f-0b69076bb9ca.png)
