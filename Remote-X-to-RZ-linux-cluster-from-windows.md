@@ -1,7 +1,7 @@
 CAU has campus licence for X-Win32
 https://www.rz.uni-kiel.de/de/angebote/software/x-win32 <br>
 Generate manually a new ssh connection (toolbar on the right).
-Provide host, login and the command to start emulator: <br>
+Provide host, login (in german Anmeldung), the command (Befehl) to start emulator and password (Kennwort): <br>
 ![xwin](https://cloud.githubusercontent.com/assets/12182426/9907784/04181b12-5c91-11e5-93d3-13db12796911.png)
 
 
