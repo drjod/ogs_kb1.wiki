@@ -6,7 +6,7 @@ Provide host, login (in german Anmeldung), the command (Befehl) to start emulato
 
 
 
-Click 'Kennwort freigeben' (unblock password) und 'speichern' (save). Then, connect to the server by clicking 'starten' (start). You can also use putty for the last step.
+Click 'Kennwort freigeben' (unblock password) und 'speichern' (save). Then, connect to the server by clicking 'starten' (start) in the toolbar on the right. You can also use putty for the last step.
 Do not forget to enable X11 forwarding:
 
 ![putty](https://cloud.githubusercontent.com/assets/12182426/9907802/191d91ea-5c91-11e5-9e3f-0b69076bb9ca.png)
