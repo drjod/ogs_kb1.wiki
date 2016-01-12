@@ -1,2 +1,3 @@
-![lpvc1](https://cloud.githubusercontent.com/assets/12182426/9115404/3028b146-3c5f-11e5-8362-952217938089.jpg)
-![lpvc3](https://cloud.githubusercontent.com/assets/12182426/9115585/44647ec8-3c60-11e5-86a7-477a03458d36.jpg)
+![grafik1](https://cloud.githubusercontent.com/assets/12182426/12261491/ba90d702-b921-11e5-82b6-40fa3712578b.jpg)
+![grafik2](https://cloud.githubusercontent.com/assets/12182426/12261494/bbd54904-b921-11e5-85dd-c620b37d3c65.jpg)
+
