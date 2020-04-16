@@ -96,6 +96,7 @@ The following six phases are illustrated (power rate in yellow):
 6. Withdrawal deficit
 
 A flag shows the state of the storage:
+
 0. Excess demand
 1. Regular operation
 2. Deficit demand
