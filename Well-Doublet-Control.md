@@ -9,15 +9,15 @@ The tool is an [external code](https://github.com/drjod/WellDoubletControl) that
 The thermal storage or withdrawal rate is given as as an input parameter. Furthermore, target and extremum values are given. Three algorithms are implemented:
 
 
-1. The pumping rate Q is an input parameter and WDC evaluates each time-step if the becomes is full or empty when certain amount of heat is stored or withdrawn. The heat storage rate is accordingly adjusted such that the temperature in the storage remains between a maximum and minimum value; 
-2. A target temperature is an input parameter. WDC calculates based on that the pumping rate Q and adjusts the heat rate if the calculated pumping rate exceeds a maximum value. 
-3. The temperature spread is an input parameter. WDC evaluates the temperature of the storage fluid at the heat exchanger and an upstream location, e.g. the cold well during storage at an ATES. The pumping rate is calculated and evaluated as in modus 2.
+1. The pumping rate Q is an input parameter and WDC evaluates each time-step if the becomes is full or empty when certain amount of heat is stored or withdrawn. The heat storage rate is accordingly adjusted such that the temperature T_HE at the heat exchanger remains between a maximum and minimum value; 
+2. A target temperature for the temperature at the heat exchanger T_HE is an input parameter. WDC calculates based on that the pumping rate Q and adjusts the heat rate if the calculated pumping rate exceeds a maximum value. 
+3. A temperature spread is an input parameter. WDC evaluates the temperature of the storage fluid at the heat exchanger T_HE and an upstream location T_UP, e.g. the cold well during storage at an ATES. The pumping rate is calculated and evaluated as in modus 2.
 
-| Algorithm | Target   | Extremum |
-| ----------|:--------:| --------:|
-| 0         | Q        | T        |
-| 1         | T        | Q        |
-| 2         | T        | Q        |
+| Algorithm | Target     | Extremum |
+| ----------|:----------:| --------:|
+| 0         | Q          | T_HE     |
+| 1         | T_HE       | Q        |
+| 2         | T_HE - T_UP| Q        |
 
 
 # Use
