@@ -9,9 +9,9 @@ The tool is an [external code](https://github.com/drjod/WellDoubletControl) that
 The thermal storage or withdrawal rate is given as as an input parameter. Furthermore, target and extremum values are given. Three algorithms are implemented:
 
 
-1. The pumping rate Q is an input parameter and WDC evaluates each time-step if the becomes is full or empty when certain amount of heat is stored or withdrawn. The heat storage rate is accordingly adjusted such that the temperature T_HE at the heat exchanger remains between a maximum and minimum value; 
-2. A target temperature for the temperature at the heat exchanger T_HE is an input parameter. WDC calculates based on that the pumping rate Q and adjusts the heat rate if the calculated pumping rate exceeds a maximum value. 
-3. A temperature spread is an input parameter. WDC evaluates the temperature of the storage fluid at the heat exchanger T_HE and an upstream location T_UP, e.g. the cold well during storage at an ATES. The pumping rate is calculated and evaluated as in modus 2.
+1. The pumping rate Q is an input parameter and WDC evaluates each time-step if the thermal demand (storage or withdrawal) can be satisfied. The heat storage or withdrawal is accordingly adjusted such that the temperature T_HE at the heat exchanger (at storage site) remains between a minimum and maximum value. 
+2. A target temperature for the temperature at the heat exchanger T_HE is an input parameter. WDC calculates based on that the pumping rate Q and adjusts the heat storage or witdrawal rate if the calculated pumping rate exceeds a maximum value. 
+3. A temperature spread is an input parameter. WDC evaluates the temperature of the fluid at the heat exchanger  T_HE and an upstream location T_UP, e.g. the cold well during storage at an ATES. The pumping rate is calculated and evaluated as in modus 2.
 
 | Algorithm | Target     | Extremum |
 | ----------|:----------:| --------:|
@@ -22,7 +22,7 @@ The thermal storage or withdrawal rate is given as as an input parameter. Furthe
 
 # Use
 
-WDC is activated with a  source-term instance (ST-File):
+WDC is activated with a source-term instance (ST-File):
 ```
 #SOURCE_TERM
  $PCS_TYPE
@@ -85,7 +85,20 @@ $OVERALL_COUPLING
 
 Results of the test case axismmetric_circuit_1 with the source term above (algorithm 1):
 
-![wdc_total](https://user-images.githubusercontent.com/12182426/79494342-23bcae00-8023-11ea-8cd7-dac4ab2f2f2e.png)
+![wdc_inked](https://user-images.githubusercontent.com/12182426/79496362-51efbd00-8026-11ea-928a-6dfb2e42b768.png)
+
+The following six phases are illustrated (power rate in yellow):
+1. Regular heat storage
+2. Excess storage demand
+3. Storage deficit
+4. Regular heat withdrawal
+5. Excess withdrawal
+6. Withdrawal deficit
+
+A flag shows the state of the storage:
+0. Excess demand
+1. Regular operation
+2. Deficit demand
 
 **Processtypes:**
 
