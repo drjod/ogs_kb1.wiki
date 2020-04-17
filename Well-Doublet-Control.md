@@ -102,6 +102,8 @@ A flag shows the state of the storage:
 1. Regular operation
 2. Deficit demand
 
+Deficit demand is a particular state that can occur when the algorithms 1 and 2 are used: The target temperature (spread) cannot be reached and the storage is operated with a minimum pumping rate. 
+
 **Processtypes:**
 
 &nbsp;&nbsp;HEAT_TRANSPORT with LIQUID_FLOW
