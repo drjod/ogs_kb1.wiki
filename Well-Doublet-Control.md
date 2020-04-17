@@ -12,7 +12,7 @@ Three algorithms exist:
 
 1. The pumping rate Q is an input parameter and WDC evaluates each time-step if the thermal demand (storage or withdrawal) can be satisfied. The heat storage or withdrawal is accordingly adjusted such that the temperature T_HE at an interface (often a heat exchanger) between the storage and a technical system remains between a minimum and maximum value. 
 2. A target temperature for the temperature at the interface T_HE is an input parameter. WDC calculates the pumping rate Q and adjusts the heat storage or withdrawal rate if the calculated pumping rate exceeds a maximum value. 
-3. A target temperature spread is an input parameter. WDC evaluates the temperature of the fluid at the interface T_HE and an upstream location T_UP, e.g. the cold well during storage at an ATES. The pumping rate is calculated as in mode 2 and the thermal exchange is adjusted if necessary.
+3. A target temperature spread is an input parameter. WDC evaluates the temperature of the fluid at the interface T_HE and an upstream location T_UP, e.g. the cold well during storage at an ATES. The pumping rate is calculated as in algorithm 2 and the thermal exchange is adjusted if necessary.
 
 | Algorithm | Target     | Extremum |
 | ----------|:----------:| --------:|
