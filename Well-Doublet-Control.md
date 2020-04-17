@@ -3,7 +3,7 @@ Well-Doublet-Control (WDC) is a tool for dynamic storage simulations (ATES, BTES
 1. the flow (pumping) rate is calculated and
 2. the  thermal state of the storage is evaluated
 
-for each time step at run-time based on the time series of the thermal exchange (storage or withdrawal) rate and further constraints, which are target and threshold values for temperatures and pumping rates.
+for each time step at run-time based on the time series of the thermal exchange (storage or withdrawal) rate and further constraints, which are target and threshold values for temperature and pumping rate.
 
 The tool is an [external code](https://github.com/drjod/WellDoubletControl) that is linked as a static library to [ogs_kb1](https://github.com/drjod/ogs_kb1).
 
