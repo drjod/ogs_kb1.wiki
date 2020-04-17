@@ -24,7 +24,7 @@ Summing up, the algorithms operate the storage on the basis of different input p
 | 2         | Temperature spread T_HE - T_UP | Pumping rate Q             |
 
 WDC operates the storage as much as possible in a way that a target is meet (result = target value) while a threshold rule is meet as well.
-For instance, when storing with algorithm 1, the interface temperature T_HE should match a target value, while the pumping rate Q does not exceed a maximum value. 
+For instance, when storing with algorithm 1, the interface temperature T_HE should match a target value while the pumping rate Q does not exceed a maximum value. 
 
 # Use
 
