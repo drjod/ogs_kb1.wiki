@@ -11,7 +11,7 @@ Use cases are heat networks and borehole heat exchanger (BHE, e.g. U, 2U). The e
 # USE
 
 
-Contraflow is activated with a source-term instance (ST-File):
+Contraflow is activated with a source-term instance (ST-File in the test case [eskilson](https://github.com/drjod/ogs_kb1_testCases/tree/master/BHE/eskilson/LIQUID_FLOW/pris)):
 
 ```
 #SOURCE_TERM
@@ -41,8 +41,12 @@ Care must be taken that the discretization in Contraflow is consistent with the 
 
 Two options exist for the temperature forcing, e.g. at the BHE head:
 1. Inlet temperature. In the example above a 2U-BHE is permanently loaded with 50°C.
-2. Temperature spread between the inlet and outlet (see test case).
+2. Temperature spread between the inlet and outlet (see test case [eskilson_DT](https://github.com/drjod/ogs_kb1_testCases/tree/master/BHE/eskilson_DT/LIQUID_FLOW/pris)).
 
+# Examples
+
+&nbsp;&nbsp;[eskilson](https://github.com/drjod/ogs_kb1_testCases/tree/master/BHE/eskilson/LIQUID_FLOW/pris)
+&nbsp;&nbsp;[eskilson_DT](https://github.com/drjod/ogs_kb1_testCases/tree/master/BHE/eskilson_DT/LIQUID_FLOW/pris)
 
 # Restrictions
 
