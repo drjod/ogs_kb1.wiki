@@ -1,17 +1,18 @@
 # Concept
-Well-Doublet-Control (WDC) is a tool for dynamic storage simulations where 
+Well-Doublet-Control (WDC) is a tool for dynamic storage simulations (ATES, BTES) where 
 1. the flow (pumping) rate is calculated and
 2. the  thermal state of the storage is evaluated
-at run-time.
 
-The tool is an [external code](https://github.com/drjod/WellDoubletControl) that is linked as a static library.
+for each time step at run-time based on the time series of the thermal exchange (storage or withdrawal) rate and further constraints, which are target and threshold values for temperatures and pumping rates.
 
-The thermal storage or withdrawal rate is given as as an input parameter. Furthermore, target and extremum values are given. Three algorithms are implemented:
+The tool is an [external code](https://github.com/drjod/WellDoubletControl) that is linked as a static library to [ogs_kb1](https://github.com/drjod/ogs_kb1).
+
+Three algorithms exist:
 
 
-1. The pumping rate Q is an input parameter and WDC evaluates each time-step if the thermal demand (storage or withdrawal) can be satisfied. The heat storage or withdrawal is accordingly adjusted such that the temperature T_HE at the heat exchanger (at storage site) remains between a minimum and maximum value. 
-2. A target temperature for the temperature at the heat exchanger T_HE is an input parameter. WDC calculates based on that the pumping rate Q and adjusts the heat storage or witdrawal rate if the calculated pumping rate exceeds a maximum value. 
-3. A temperature spread is an input parameter. WDC evaluates the temperature of the fluid at the heat exchanger  T_HE and an upstream location T_UP, e.g. the cold well during storage at an ATES. The pumping rate is calculated and evaluated as in modus 2.
+1. The pumping rate Q is an input parameter and WDC evaluates each time-step if the thermal demand (storage or withdrawal) can be satisfied. The heat storage or withdrawal is accordingly adjusted such that the temperature T_HE at an interface (often a heat exchanger) between the storage and a technical system remains between a minimum and maximum value. 
+2. A target temperature for the temperature at the interface T_HE is an input parameter. WDC calculates the pumping rate Q and adjusts the heat storage or withdrawal rate if the calculated pumping rate exceeds a maximum value. 
+3. A target temperature spread is an input parameter. WDC evaluates the temperature of the fluid at the interface T_HE and an upstream location T_UP, e.g. the cold well during storage at an ATES. The pumping rate is calculated as in modus 2 and the thermal exchange adjusted if necessary.
 
 | Algorithm | Target     | Extremum |
 | ----------|:----------:| --------:|
@@ -22,7 +23,7 @@ The thermal storage or withdrawal rate is given as as an input parameter. Furthe
 
 # Use
 
-WDC is activated with a source-term instance (ST-File):
+WDC is activated with a source-term instance (ST-File of the test case axismmetric_circuit_1 for algorithm 1):
 ```
 #SOURCE_TERM
  $PCS_TYPE
@@ -97,29 +98,39 @@ The following six phases are illustrated (power rate in yellow):
 
 A flag shows the state of the storage:
 
-0. Excess demand
+0. Excess demand (thermal storage or withdrawal)
 1. Regular operation
 2. Deficit demand
 
 **Processtypes:**
 
-HEAT_TRANSPORT with LIQUID_FLOW
+&nbsp;&nbsp;HEAT_TRANSPORT with LIQUID_FLOW
 
-**Geotypes:**
+**Geotypes (for the interface, e.g. heat exchanger):**
 
-POINT
+&nbsp;&nbsp;POINT
 
 **Configurations:**
 
-OGS_FEM, OGS_FEM_SP, OGS_FEM_MKL
+&nbsp;&nbsp;OGS_FEM
+
+&nbsp;&nbsp;OGS_FEM_SP
+
+&nbsp;&nbsp;OGS_FEM_MKL
 
 
 **Examples:**
 
 In folder wellDoubletControl:
-aquifer_1D_0
-aquifer_1D_1
-aquifer_cylindric_1
-axismmetric_circuit_0
-axismmetric_circuit_1
-axismmetric_circuit_2
+
+&nbsp;&nbsp;aquifer_1D_0
+
+&nbsp;&nbsp;aquifer_1D_1
+
+&nbsp;&nbsp;aquifer_cylindric_1
+
+&nbsp;&nbsp;axismmetric_circuit_0
+
+&nbsp;&nbsp;axismmetric_circuit_1
+
+&nbsp;&nbsp;axismmetric_circuit_2
