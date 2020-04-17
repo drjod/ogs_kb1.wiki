@@ -55,7 +55,7 @@ WDC is activated with a source-term instance (ST-File of the test case axismmetr
 #STOP
 
 ```
-The source-term-specification for the other two algorithms is similar (see folder axismmetric_circuit_0 for algorithm 0 and axismmetric_circuit_2 for algorithm 2).
+The source-term-specification for the other two algorithms is similar (see folder [axisymmetric_circuit_0](https://github.com/drjod/ogs_kb1_testCases/tree/master/wellDoubletControl/axisymmetric_circuit_0/LIQUID_FLOW/quad) for algorithm 0 and [axisymmetric_circuit_2](https://github.com/drjod/ogs_kb1_testCases/tree/master/wellDoubletControl/axisymmetric_circuit_2/LIQUID_FLOW/quad) for algorithm 2).
 
 WDC requires a coupling loop (Num-File):
 ```
@@ -90,7 +90,7 @@ $OVERALL_COUPLING
 
 # Example
 
-Results of the test case axisymmetric_circuit_1 with the source term above (algorithm 1):
+Results of the test case [axisymmetric_circuit_1](https://github.com/drjod/ogs_kb1_testCases/tree/master/wellDoubletControl/axisymmetric_circuit_1/LIQUID_FLOW/quad) with the source term above (algorithm 1):
 
 ![wdc_inked](https://user-images.githubusercontent.com/12182426/79496362-51efbd00-8026-11ea-928a-6dfb2e42b768.png)
 
@@ -111,6 +111,8 @@ A flag shows the state of the storage:
 Deficit demand is a particular state that can occur when the algorithms 1 and 2 are used: The target temperature (spread) cannot be reached and the storage is operated with a minimum pumping rate. 
 
 **Available examples:**
+
+in folder [wellDoubletControl](https://github.com/drjod/ogs_kb1_testCases/tree/master/wellDoubletControl)
 
 &nbsp;&nbsp;aquifer_1D_0
 
