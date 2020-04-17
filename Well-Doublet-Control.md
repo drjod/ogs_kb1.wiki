@@ -28,7 +28,7 @@ For instance, when storing with algorithm 1, the interface temperature T_HE shou
 
 # Use
 
-WDC is activated with a source-term instance (ST-File of the test case axismmetric_circuit_1 for algorithm 1):
+WDC is activated with a source-term instance (ST-File of the test case [axisymmetric_circuit_1](https://github.com/drjod/ogs_kb1_testCases/tree/master/wellDoubletControl/axisymmetric_circuit_1/LIQUID_FLOW/quad) for algorithm 1):
 ```
 #SOURCE_TERM
  $PCS_TYPE
