@@ -50,6 +50,7 @@ WDC is activated with a source-term instance (ST-File of the test case axismmetr
 #STOP
 
 ```
+The source-term-specification for the other two algorithms is similar (see folder axismmetric_circuit_0 for algorithm 0 and axismmetric_circuit_2 for algorithm 2).
 
 WDC requires a coupling loop (Num-File):
 ```
