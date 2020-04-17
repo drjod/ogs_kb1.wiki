@@ -88,7 +88,7 @@ Results of the test case axisymmetric_circuit_1 with the source term above (algo
 
 ![wdc_inked](https://user-images.githubusercontent.com/12182426/79496362-51efbd00-8026-11ea-928a-6dfb2e42b768.png)
 
-The following six phases are illustrated (power rate in yellow):
+The following six phases are illustrated (resulting power rate in yellow):
 1. Regular heat storage
 2. Excess storage demand
 3. Storage deficit
