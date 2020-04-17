@@ -17,7 +17,7 @@ Three algorithms exist:
 Summing up, the algorithms operate the storage on the basis of different input parameter sets. These consist besides the heat exchange (storage or withdrawal) rate of:
 
 
-| Algorithm | Target                         | Extremum                   |
+| Algorithm | Target                         | Threshold extremum         |
 | ----------|:------------------------------:| --------------------------:|
 | 0         | Pumping rate Q                 | Interface temperature T_HE |
 | 1         | Interface temperature T_HE     | Pumping rate Q             |
