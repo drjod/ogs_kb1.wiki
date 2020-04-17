@@ -127,8 +127,6 @@ In folder wellDoubletControl:
 
 &nbsp;&nbsp;aquifer_1D_1
 
-&nbsp;&nbsp;aquifer_cylindric_1
-
 &nbsp;&nbsp;axismmetric_circuit_0
 
 &nbsp;&nbsp;axismmetric_circuit_1
