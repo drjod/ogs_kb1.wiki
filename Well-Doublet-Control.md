@@ -110,6 +110,20 @@ A flag shows the state of the storage:
 
 Deficit demand is a particular state that can occur when the algorithms 1 and 2 are used: The target temperature (spread) cannot be reached and the storage is operated with a minimum pumping rate. 
 
+**Available examples:**
+
+&nbsp;&nbsp;aquifer_1D_0
+
+&nbsp;&nbsp;aquifer_1D_1
+
+&nbsp;&nbsp;axismmetric_circuit_0
+
+&nbsp;&nbsp;axismmetric_circuit_1
+
+&nbsp;&nbsp;axismmetric_circuit_2
+
+# Restrictions
+
 **Processtypes:**
 
 &nbsp;&nbsp;HEAT_TRANSPORT with LIQUID_FLOW
@@ -126,17 +140,3 @@ Deficit demand is a particular state that can occur when the algorithms 1 and 2 
 
 &nbsp;&nbsp;OGS_FEM_MKL
 
-
-**Examples:**
-
-In folder wellDoubletControl:
-
-&nbsp;&nbsp;aquifer_1D_0
-
-&nbsp;&nbsp;aquifer_1D_1
-
-&nbsp;&nbsp;axismmetric_circuit_0
-
-&nbsp;&nbsp;axismmetric_circuit_1
-
-&nbsp;&nbsp;axismmetric_circuit_2
