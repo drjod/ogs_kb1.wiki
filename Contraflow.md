@@ -29,7 +29,7 @@ Contraflow is activated with a source-term instance. As an example, the ST-File 
   1  ; number of segments
   55 55. 0.12 2.3  ; ground number_of_elements length diameter lambda_g
  $CONTRAFLOW_INPUT
-  1  ; number of data sets (steps)
+  1  ; number_of_data_sets (steps)
   1e10 0 4.43e-4 50 ; time forcing_option Q [m3/s] T_in  
  $DIS_TYPE
   CONSTANT_NEUMANN 1.
