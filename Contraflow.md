@@ -1,7 +1,8 @@
 # Concept
 
-[Contaflow](https://github.com/drjod/contraflow) is a numerical model to simulate the fluid temperature in heat pipes which are laid side by side or are coaxial and interact with each other and the surrounding.
-The underlying [analytical approach](https://github.com/drjod/jupyter/blob/master/eskilson_steady.ipynb) is static, fast, and reliable if load profiles are stable for at least a few hours.
+[Contaflow](https://github.com/drjod/contraflow) is a numerical model to simulate the fluid temperature in thermally non-isolated heat pipes which are laid side by side or are coaxial.
+Heat is transported through the pipes by convection and diffuses between the pipes themselves and between the pipes the surrounding. 
+The underlying [analytical approach](https://github.com/drjod/jupyter/blob/master/eskilson_steady.ipynb) is static, fast, and it is reliable if load profiles are stable for at least a few hours.
 Contraflow is coupled to ogs_kb1 ith first-order source / sink terms, which rely on the concept of thermal resistances between the pipes and the soil and between the pipes themselves. 
 
 Use cases are heat networks and borehole heat exchanger (BHE, e.g. U, 2U). They can be a composition of segments with a distinct embedding (e.g. the diameter and thermal conductivity of the grout in the case of a BHE) and discretization.
@@ -12,7 +13,7 @@ Use cases are heat networks and borehole heat exchanger (BHE, e.g. U, 2U). They 
 # USE
 
 
-Contraflow is activated with a source-term instance (ST-File in the test case [eskilson](https://github.com/drjod/ogs_kb1_testCases/tree/master/BHE/eskilson/LIQUID_FLOW/pris)):
+Contraflow is activated with a source-term instance. As an example, the ST-File in the test case [eskilson](https://github.com/drjod/ogs_kb1_testCases/tree/master/BHE/eskilson/LIQUID_FLOW/pris) reads:
 
 ```
 #SOURCE_TERM
