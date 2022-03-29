@@ -95,3 +95,116 @@ When using mode 2, take care to provide the source / sink term values to the bou
 **Configurations:**<br/>
 &ensp;OGS_FEM<br/>&ensp;OGS_FEM_SP<br/>&ensp;OGS_FEM_MKL<br/> &ensp;OGS_FEM_MPI<br/>
 
+
+# 3. Conductive fluid and heat transfer according to Peaceman
+
+## Concept
+
+The pressure at a well node in an aquifer is different from the bottom hole pressure in the well. 
+This pressure difference can be used to calculate a source / sink term 
+
+![peaceman_fluid](https://user-images.githubusercontent.com/12182426/160634078-350b79f6-73b4-4a8e-a75c-ea0a90b1e695.png)
+
+
+The pressure difference depends on the discretization at the well
+
+![peaceman_discretization](https://user-images.githubusercontent.com/12182426/160631782-37784215-5eed-4146-8fff-ff1a035205e4.png)
+
+If heat moves through the well to an aquifer for storage, some of the heat disappears through the well lining. 
+To take this into account, the source / sink term is also implemented for heat:
+
+![peaceman_heat](https://user-images.githubusercontent.com/12182426/160634096-57581d50-0bcf-48ce-a0b1-e39a52f0bc3d.png)
+
+## Use
+
+Add the keyword $BOREHOLE to the #SOURCE_TERM instance in the ST-FILE and use mode 0. 
+The pressure / temperature can be specified with the keyword $BOREHOLE_GIVEN_VALUE.
+An example for heat reads:
+ 
+#SOURCE_TERM<br/>
+&ensp; $PCS_TYPE<br/>
+&emsp;  HEAT_TRANSPORT<br/>
+&ensp; $PRIMARY_VARIABLE<br/>
+&emsp;  TEMPERATURE1<br/>
+&ensp; $GEO_TYPE<br/>
+&emsp;  POLYLINE WELL<br/>
+&ensp; $DIS_TYPE<br/>
+&emsp;  CONSTANT_NEUMANN 1<br/>
+&ensp; $BOREHOLE<br/>
+&emsp;  0 .1  1 ; mode 0 (conductive): peaceman radius_e, verbosity (0, 1 or 2)<br/>
+&emsp;          ; mode 1 (advective): verbosity<br/>
+&ensp; $BOREHOLE_GIVEN_VALUE<br/>
+&emsp;  343.15 ; primary variable<br/>
+
+It is also possible to take line elements and calculate the pressure and temperature in a well. The keyword $CONNECTED_GEOMETRY is used to connect aquifer and borehole nodes with the same z-coordinate. An example reads:
+
+#SOURCE_TERM<br/>
+&ensp; $PCS_TYPE<br/>
+&emsp;  HEAT_TRANSPORT<br/>
+&ensp; $PRIMARY_VARIABLE<br/>
+&emsp;  TEMPERATURE1<br/>
+&ensp; $GEO_TYPE<br/>
+&emsp;  POLYLINE AQUITARD_WARM<br/>
+&ensp; $CONNECTED_GEOMETRY<br/>
+&emsp;  POLYLINE BOREHOLE_AQUITARD_WARM<br/>
+&ensp; $DIS_TYPE<br/>
+&emsp;  CONSTANT_NEUMANN 1<br/>
+&ensp; $BOREHOLE<br/>
+&emsp;  0 0.1 1 ; mode 0 (conductive): peaceman radius_e, verbosity (0, 1 or 2)<br/>
+&emsp;          ; mode 1 (advective): verbosity<br/>
+
+
+## Restrictions
+
+**Processtypes:**<br/>
+&ensp;HEAT_TRANSPORT<br/>
+**Geotypes:**<br/>
+&ensp;POLYLINE<br/>
+**Configurations:**<br/>
+&ensp;OGS_FEM<br/>&ensp;OGS_FEM_SP<br/>&ensp;OGS_FEM_MKL<br/> &ensp;OGS_FEM_MPI<br/>
+**Elements:**<br/>
+&ensp;2D: Tri, Quad <br/>
+&ensp;3D: Pris, Hex (both must be straight in z-direction)
+
+# 4. Advective heat transfer
+
+## Concept
+
+Heat injection into an aquifer and heat extraction can be simulated with a source / sink term
+
+![advection](https://user-images.githubusercontent.com/12182426/160632149-cd68961a-5573-4f43-a9ef-76205cdc7777.png)
+
+## Use
+
+Add the keyword $BOREHOLE to the #SOURCE_TERM instance in the ST-FILE and use mode 1. 
+As above (Section 3. Conductive fluid and heat transfer according to Peaceman)
+the keyword $BOREHOLE_GIVEN_VALUE or $CONNECTED_GEOMETRY can be uses.
+An example for heat reads:
+
+
+#SOURCE_TERM<br/>
+&ensp; $PCS_TYPE<br/>
+&emsp;  HEAT_TRANSPORT<br/>
+&ensp; $PRIMARY_VARIABLE<br/>
+&emsp;  TEMPERATURE1<br/>
+&ensp; $GEO_TYPE<br/>
+&emsp;  POLYLINE WELL<br/>
+&ensp; $DIS_TYPE<br/>
+&emsp;  CONSTANT 1 ; integration in LIQUID_FLOW ST, with $KEEP_VALUES<br/>
+&ensp; $BOREHOLE<br/>
+&emsp;  1  1 ; mode 0 (conductive): peaceman radius_e, verbosity (0, 1 or 2)<br/>
+&emsp;          ; mode 1 (advective): verbosity<br/>
+&emsp;           ; to use with $BOREHOLE_GIVEN_VALUE or with $CONNECTED_GEOMETRY; mode 1 (advective): verbosity<br/>
+&ensp; $BOREHOLE_GIVEN_VALUE<br/>
+&emsp; 10.<br/>
+
+
+## Restrictions
+
+**Processtypes:**<br/>
+&ensp;HEAT_TRANSPORT<br/>
+**Geotypes:**<br/>
+&ensp;POLYLINE<br/>
+**Configurations:**<br/>
+&ensp;OGS_FEM<br/>&ensp;OGS_FEM_SP<br/>&ensp;OGS_FEM_MKL<br/> &ensp;OGS_FEM_MPI<br/>
+
