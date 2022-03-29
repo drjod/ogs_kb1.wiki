@@ -99,19 +99,18 @@ When using mode 2, take care to provide the source / sink term values to the bou
 # 3. Conductive fluid and heat transfer according to Peaceman
 
 ## Concept
-
+ 
 The pressure at a well node in an aquifer is different from the bottom hole pressure in the well. 
-This pressure difference can be used to calculate a source / sink term 
+This pressure difference can be taken to calculate a source / sink term for conductive fluid transfer
 
 ![peaceman_fluid](https://user-images.githubusercontent.com/12182426/160634078-350b79f6-73b4-4a8e-a75c-ea0a90b1e695.png)
 
 
-The pressure difference depends on the discretization at the well
+The pressure difference depends on the element type and density around the well
 
 ![peaceman_discretization](https://user-images.githubusercontent.com/12182426/160631782-37784215-5eed-4146-8fff-ff1a035205e4.png)
 
-If heat moves through the well to an aquifer for storage, some of the heat disappears through the well lining. 
-To take this into account, the source / sink term is also implemented for heat:
+This source / sink term can also be taken to simulate the conductive heat transfer between the well and the aquifer through the well lining (e.g. heat losses along the borehole above storage aquifers during heat injection):
 
 ![peaceman_heat](https://user-images.githubusercontent.com/12182426/160634096-57581d50-0bcf-48ce-a0b1-e39a52f0bc3d.png)
 
@@ -119,7 +118,7 @@ To take this into account, the source / sink term is also implemented for heat:
 
 Add the keyword $BOREHOLE to the #SOURCE_TERM instance in the ST-FILE and use mode 0. 
 The pressure / temperature can be specified with the keyword $BOREHOLE_GIVEN_VALUE.
-An example for heat reads:
+An example for HEAT_TRANSPORT reads:
  
 #SOURCE_TERM<br/>
 &ensp; $PCS_TYPE<br/>
@@ -136,7 +135,9 @@ An example for heat reads:
 &ensp; $BOREHOLE_GIVEN_VALUE<br/>
 &emsp;  343.15 ; primary variable<br/>
 
-It is also possible to take line elements and calculate the pressure and temperature in a well. The keyword $CONNECTED_GEOMETRY is used to connect aquifer and borehole nodes with the same z-coordinate. An example reads:
+It is also possible to take line elements, calculate flow and heat transport in a well, and use this source / sink term.
+Aquifer and borehole nodes with the same z-coordinate are connected with the keyword $CONNECTED_GEOMETRY.
+An example reads:
 
 #SOURCE_TERM<br/>
 &ensp; $PCS_TYPE<br/>
@@ -157,6 +158,7 @@ It is also possible to take line elements and calculate the pressure and tempera
 ## Restrictions
 
 **Processtypes:**<br/>
+&ensp;LIQUID_FLOW<br/>
 &ensp;HEAT_TRANSPORT<br/>
 **Geotypes:**<br/>
 &ensp;POLYLINE<br/>
@@ -197,6 +199,19 @@ An example for heat reads:
 &emsp;           ; to use with $BOREHOLE_GIVEN_VALUE or with $CONNECTED_GEOMETRY; mode 1 (advective): verbosity<br/>
 &ensp; $BOREHOLE_GIVEN_VALUE<br/>
 &emsp; 10.<br/>
+
+This requires a source / sink term in the LIQUID_FLOW process with the keyword $KEEP_VALUES, such as:
+
+#SOURCE_TERM<br/>
+&ensp; $PCS_TYPE<br/>
+&emsp;  LIQUID_FLOW<br/>
+&ensp; $PRIMARY_VARIABLE<br/>
+&emsp;  PRESSURE1<br/>
+&ensp; $GEO_TYPE<br/>
+&emsp;  POLYLINE WELL<br/>
+&ensp; $DIS_TYPE<br/>
+&emsp;  CONSTANT_NEUMANN 1e-3<br/>
+&ensp; $KEEP_VALUES<br/>
 
 
 ## Restrictions
