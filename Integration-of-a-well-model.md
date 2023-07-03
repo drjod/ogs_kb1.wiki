@@ -1,4 +1,4 @@
-Fluid and heat exchange between a well and the surrounding is calculated in a regional underground model with three source / sink terms.
+Fluid and heat exchange between a well and the surrounding subsurface is calculated in a regional underground model with three source / sink terms.
 
 ![Screenshot from 2023-07-03 17-04-48](https://github.com/drjod/ogs_kb1/assets/12182426/b77dac73-96d2-4c87-ad12-5c1b8011a232)
 
