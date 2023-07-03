@@ -7,7 +7,7 @@ Fluid and heat exchange between a well and the surrounding subsurface is calcula
 The Peaceman approach is used to calculate the fluid exchange between a well and an aquifer. The pressure beyond the well radius has a logarithmic profile while the pressure at the well node depends on the discretization, which has a minimum grid length. The simulator calculates the source / sink  term with an equivalent radius (example values for prisms, hexaedra below) for a correction term according to:  
 ![Screenshot from 2023-07-03 15-30-37](https://github.com/drjod/ogs_kb1/assets/12182426/91f81a3f-fa23-473e-a24d-ec6ea056a75d)
 
-## USE
+## Use
 
 The exchange flux calculation is selected with the keyword $BOREHOLE in a #SOURCE_TERM for the LIQUID_FLOW process. Select mode 0 for the Peaceman flux and provide the (outer) well radius. The pressure in the borehole can either be given (keyword $BOREHOLE_GIVEN_VALUE) or it comes from connected nodes on line elements (keyword $CONNECTED_NODES).
 
@@ -53,7 +53,7 @@ and (test case well/peaceman_liquid_connected):
 The Peaceman source / sink term is used in a similar manner as above (1.) in order to calculate conductive heat exchange through well casings:
 ![Screenshot from 2023-07-03 15-30-58](https://github.com/drjod/ogs_kb1/assets/12182426/6d50019a-6405-4b03-8929-376992a575b6)
 
-## USE
+## Use
 
 The exchange flux calculation is selected with the keyword $BOREHOLE in a #SOURCE_TERM for the HEAT_TRANSPORT process. Select mode 0 and provide the well (outer) radius. The temperature can either be given or it comes from connected nodes from line elements (see "1. Peaceman (diffusive) fluid exchange flux").
 
@@ -79,7 +79,7 @@ An exampe is given by (test cases well/peaceman_heat_pris, well/peaceman_heat_he
 Advective heat transport is calculated according to:
 ![Screenshot from 2023-07-03 15-31-06](https://github.com/drjod/ogs_kb1/assets/12182426/dd6882a7-7605-451f-b2d8-e4ab85ae64cc)
 
-## USE
+## Use
 The advective exchange flux calculation is selected with the keyword $BOREHOLE in a #SOURCE_TERM for the HEAT_TRANSPORT process and the mode 1. The temperature in the borehole can either be given (keyword $BOREHOLE_GIVEN_VALUE) or it comes from connected nodes on line elements (keyword $CONNECTED_NODES). Take care that the $KEEP_VALUES keyword is used when the fluid flux is set for the LIQUID_FLOW process such that is is available for the HEAT_TRANSPORT process.
 
 Example source terms with a given borehole temperature reads (test case well/advective_heat_exchange):
@@ -113,9 +113,6 @@ Example source terms with a given borehole temperature reads (test case well/adv
 &ensp; $KEEP_VALUES<br/>
 
 Example source terms with connected line elements and with a fluid flux from the peaceman approach (1. above) read (test case well/advective_heat_exchange_connected):
-
-
-
 
 #SOURCE_TERM<br/>
 &ensp; $PCS_TYPE<br/>
