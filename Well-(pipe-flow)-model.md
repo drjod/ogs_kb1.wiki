@@ -2,11 +2,11 @@
 
 ## Concept
 Flow in wells (pipes) is calculated with the Darcy-Weisbach friction formula:
-![Screenshot from 2023-07-03 19-19-37](https://github.com/drjod/ogs_kb1/assets/12182426/b5045bd0-e88f-419f-9403-7c83b2ad5768)
+![Screenshot from 2023-07-06 15-52-30](https://github.com/drjod/ogs_kb1/assets/12182426/caff3de9-8cde-42a6-905e-6864bad70e71)
 
 ## Use
 
-Select DARCY_WEISBACH in the #MATERIAL_PROPERTY with the keyword $PERMEABILITY_TENSOR. The friction factor can be set as a constant. The Blasius and Pethukhov relationships are implemented as alternatives. An example is given by (test case well/pipeflow):
+Select DARCY_WEISBACH in the #MATERIAL_PROPERTY with the keyword $PERMEABILITY_TENSOR. The friction factor can be set as a constant or the Blasius and Pethukhov relationships can be used. An example is given by (test case well/pipeflow):
 
 #MEDIUM_PROPERTIES<br/>
 &ensp;   $GEOMETRY_DIMENSION<br/>
