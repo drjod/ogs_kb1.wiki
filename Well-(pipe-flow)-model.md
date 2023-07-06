@@ -6,7 +6,7 @@ Flow in wells (pipes) is calculated with the Darcy-Weisbach friction formula:
 
 ## Use
 
-Select DARCY_WEISBACH in the #MATERIAL_PROPERTY with the keyword $PERMEABILITY_TENSOR. The friction factor can be set as a constant or the Blasius and Pethukhov relationships can be used. An example is given by (test case well/pipeflow):
+Select DARCY_WEISBACH in the #MATERIAL_PROPERTY with the keyword $PERMEABILITY_TENSOR. The friction factor can be set as a constant or the Blasius and Pethukhov relationships can be used. An example is given by (test cases well/pipeflow_x, well/pipeflow_z):
 
 #MEDIUM_PROPERTIES<br/>
 &ensp;   $GEOMETRY_DIMENSION<br/>
@@ -25,3 +25,10 @@ Select DARCY_WEISBACH in the #MATERIAL_PROPERTY with the keyword $PERMEABILITY_T
 &emsp;          ; CONSTANT friction_coefficient pipe_diameter<br/>
 &emsp;          ; BLASIUS pipe_diameter<br/>
 &emsp;          ; PETUKHOV pipe_diameter<br/>
+
+The density can depend on the temperature. By default, the element average values are taken. As an alternative, the temperature value from a specific mesh node can be selected with the keyword 
+
+$DARCY_WEISBACH_DENSITY_NODE_NUMBER<br/>
+ 0 ; mesh node number
+
+(see test case well/pipeflow_z)
