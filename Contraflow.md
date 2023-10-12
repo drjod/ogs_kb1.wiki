@@ -77,6 +77,22 @@ If multiple BHE-source terms exist, multiple files are generated. Output files f
    STEPS 1
 ```
 
+Since contraflow calculates the heat exchange between BHEs and the subsurface by using the subsurface temperature, an iteration loop is needed in the subsurface heat transport model. When using ogs_kb1, the iteration loop is specified in a numerics-instance as
+```
+#NUMERICS
+ $PCS_TYPE
+ HEAT_TRANSPORT
+ $LINEAR_SOLVER
+ ; method error_tolerance max_iterations theta precond storage
+  2      1       1.e-10       3000           1.0   100     4
+ $NON_LINEAR_ITERATION
+;type -- error_method -- max_iterations -- relaxation -- tolerance(s)
+  PICARD LMAX 100 0.0 .1
+ $ELE_GAUSS_POINTS
+  2
+```  
+
+
 # Examples
 
 &nbsp;&nbsp;[eskilson](https://github.com/drjod/ogs_kb1_testCases/tree/master/BHE/eskilson/LIQUID_FLOW/pris)
